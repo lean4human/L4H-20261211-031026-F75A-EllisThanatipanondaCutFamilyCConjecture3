@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-031026-F75A-EllisThanatipanondaCutFamilyCConjecture3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every cut set $C$ in Family C, there are positive integers $P$, $s$, and $N$ such that\n$$\nG_C(n+P)=G_C(n)+s \\qquad \\text{for every integer } n\\ge N.\n$$\nThe period $P$, the increment $s$, and the starting index $N$ may depend on $C$.",
+          "title": "Ellis and Thanatipanonda’s conjecture on ultimate arithmetic periodicity in CUT Family C",
+          "value": "The conjecture asks whether the nim-sequence for every Family C cut set eventually repeats up to a fixed positive additive increment. Each cut set has its own proposed witnesses for the period, the increment, and the starting index."
+        },
+        "zh": {
+          "statement": "对于每个 C 类切集 $C$，存在正整数 $P$、$s$ 和 $N$，使得\n$$\nG_C(n+P)=G_C(n)+s \\qquad (n\\in\\mathbb{Z},\\ n\\ge N).\n$$\n周期 $P$、增量 $s$ 和起点 $N$ 都可以依赖于 $C$。",
+          "title": "Ellis–Thanatipanonda 关于 C 类 CUT 尼姆序列最终算术周期性的猜想",
+          "value": "这项猜想问每个 C 类切集的尼姆序列是否最终按固定正增量重复。周期、增量与起点分别对每个切集量化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Ellis",
+          "Thotsaporn Aek Thanatipanonda"
+        ],
+        "locator": "Section 7, Family C, Conjecture 3, on page 19 of the first arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda posed Conjecture 3. Their introduction credits Dailly, Duchêne, Larsson, and Paris for the earlier study of CUT.",
+        "revision": "0c85cf46d4096e30f6c82f628361d834fb1329bc",
+        "sha256": "4c667802d309735a9dac5aad609b705ef9ce461d086c7870600738a004e5c0ea"
+      },
+      "state": "preparing",
+      "target_digest": "f85acf6ed5e086e7f99e3f67c9f603c1ce1110a87c23cf5e3300327a366a5de5"
+    }
+  }
 }
