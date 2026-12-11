@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A Family C cut set is a set $C$ of positive integers with $\\{1,2\\}\\subseteq C$, $3\\notin C$, and $C\\ne\\{1,2\\}$. The set may be finite or infinite.",
+      "id": "family-c-domain",
+      "lean_fragment": "∀ C : Set ℕ, 0 ∉ C → 1 ∈ C → 2 ∈ C → 3 ∉ C → C ≠ ({1, 2} : Set ℕ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In normal-play CUT, a move selects one pile and splits it into $d+1$ nonempty piles of the same total size, for some $d\\in C$.",
+      "id": "legal-split",
+      "lean_fragment": "∃ d ∈ C, ∃ parts : Fin (d + 1) → ℕ,\n          (∀ i, 0 < parts i) ∧ (List.ofFn parts).sum = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An option with pile sizes $h_0,\\ldots,h_d$ has value $G_C(h_0)\\oplus\\cdots\\oplus G_C(h_d)$, where $\\oplus$ is bitwise XOR.",
+      "id": "option-nim-value",
+      "lean_fragment": "value = (List.ofFn fun i =>\n            if h : parts i < n then earlier (parts i) h else 0).foldr Nat.xor 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The player making the last legal move wins. For each positive integer $n$, let $G_C(n)$ be the Sprague–Grundy value of a single pile of size $n$. It is the least nonnegative integer absent from the option values.",
+      "id": "single-pile-mex",
+      "lean_fragment": "let G : ℕ → ℕ :=\n      WellFounded.fix (C := fun _ : ℕ => ℕ) Nat.lt_wfRel.wf fun n earlier =>\n        sInf {value : ℕ | ¬ ∃ d ∈ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every cut set $C$ in Family C, there are positive integers $P$, $s$, and $N$ such that\n$$\nG_C(n+P)=G_C(n)+s \\qquad \\text{for every integer } n\\ge N.\n$$\nThe period $P$, the increment $s$, and the starting index $N$ may depend on $C$.",
+      "id": "ultimate-arithmetic-periodicity",
+      "lean_fragment": "∃ P s N : ℕ, 0 < P ∧ 0 < s ∧ 0 < N ∧\n      ∀ n : ℕ, N ≤ n → G (n + P) = G n + s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0c85cf46d4096e30f6c82f628361d834fb1329bc",
+  "reading": {
+    "en": {
+      "contribution": "The registration states the full conjecture for every Family C cut set. It defines each single-pile nim-value by taking the least missing legal option value, with option values given by bitwise exclusive or of the smaller-pile values.",
+      "credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda posed Conjecture 3 in Section 7 of their paper. They credit Dailly, Duchêne, Larsson, and Paris for the earlier study of CUT.",
+      "motivation": "The conjecture asks whether every normal-play CUT single-pile nim-sequence in Family C eventually increases by a fixed positive amount whenever its index advances by a fixed positive period. The period, increment, and starting index may depend on the cut set.",
+      "statement": "For every cut set $C$ in Family C, there are positive integers $P$, $s$, and $N$ such that\n$$\nG_C(n+P)=G_C(n)+s \\qquad \\text{for every integer } n\\ge N.\n$$\nThe period $P$, the increment $s$, and the starting index $N$ may depend on $C$.",
+      "title": "Ellis and Thanatipanonda’s conjecture on ultimate arithmetic periodicity in CUT Family C"
+    },
+    "zh": {
+      "contribution": "登记保留了猜想对所有 C 类切集的完整量化。单堆尼姆值取所有合法后继值中缺失的最小非负整数，后继值由较小子堆的尼姆值按位异或得到。",
+      "credit": "Paul Ellis 和 Thotsaporn Aek Thanatipanonda 在论文第七节提出猜想三。两位作者在引言中注明 Dailly、Duchêne、Larsson 和 Paris 对 CUT 的早期研究。",
+      "motivation": "猜想问正常玩法下每个 C 类切集的单堆尼姆序列是否最终满足算术周期性。从某个起点开始，下标每前进一个固定的正周期，尼姆值就增加一个固定的正增量。周期、增量和起点都可以随切集而异。",
+      "statement": "对于每个 C 类切集 $C$，存在正整数 $P$、$s$ 和 $N$，使得\n$$\nG_C(n+P)=G_C(n)+s \\qquad (n\\in\\mathbb{Z},\\ n\\ge N).\n$$\n周期 $P$、增量 $s$ 和起点 $N$ 都可以依赖于 $C$。",
+      "title": "Ellis–Thanatipanonda 关于 C 类 CUT 尼姆序列最终算术周期性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-031026-F75A-EllisThanatipanondaCutFamilyCConjecture3",
+  "review_scope": {
+    "boundary_cases": "The cut set consisting of one and two alone is Family D. A unit pile has no legal split. Each legal split of a larger pile has strictly smaller positive components.",
+    "correspondence": {
+      "conclusion": "Each fixed cut set admits a positive period, additive increment, and starting index, with the recurrence holding at every subsequent index including the starting index.",
+      "correspondence": "The Lean target encodes the same positive-part partition and option recursion, then asserts the same eventual arithmetic recurrence under the same Family C membership conditions.",
+      "definitions": "Section 1 specifies normal play, legal positive partitions, the bitwise XOR of component values, and the least missing option value.",
+      "hypotheses": "The arbitrary positive cut set contains one and two, excludes three, and has at least one further cut count.",
+      "reviewer": "site-review-FsytyQiz9buNvD7cWgdJ5VG3isMXIe9_Ltl8WD6Lhn4",
+      "scope": "The proposition covers finite and infinite Family C cut sets and the positive direction of the numbered conjecture.",
+      "source_statement": "Section 7 on page nineteen of the first arXiv version poses Conjecture 3 for all games in Family C."
+    },
+    "dependencies": "The Lean file imports Mathlib and uses natural-number recursion, finite tuples, bitwise exclusive or, and the least element of the complement of the option-value set.",
+    "domains": "Cut counts and component sizes are positive integers, while nim-values are nonnegative integers. The recurrence quantifies positive indices at or above the chosen positive start.",
+    "nonvacuity": "The set of one, two, and four is admissible. For each starting index, that index and all larger natural numbers belong to the claimed tail.",
+    "preparer": "site-publication-0c85cf46d4096e30f6c82f628361d834fb1329bc",
+    "reviewer": "site-review-FsytyQiz9buNvD7cWgdJ5VG3isMXIe9_Ltl8WD6Lhn4",
+    "source_sha256": "4c667802d309735a9dac5aad609b705ef9ce461d086c7870600738a004e5c0ea",
+    "target_digest": "f85acf6ed5e086e7f99e3f67c9f603c1ce1110a87c23cf5e3300327a366a5de5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Ellis",
+      "Thotsaporn Aek Thanatipanonda"
+    ],
+    "locator": "Section 7, Family C, Conjecture 3, on page 19 of the first arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda posed Conjecture 3. Their introduction credits Dailly, Duchêne, Larsson, and Paris for the earlier study of CUT.",
+    "revision": "0c85cf46d4096e30f6c82f628361d834fb1329bc",
+    "sha256": "4c667802d309735a9dac5aad609b705ef9ce461d086c7870600738a004e5c0ea"
+  },
+  "source_digest": "4c667802d309735a9dac5aad609b705ef9ce461d086c7870600738a004e5c0ea",
+  "sources": {
+    "README.md": {
+      "sha256": "4c667802d309735a9dac5aad609b705ef9ce461d086c7870600738a004e5c0ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ C : Set ℕ, 0 ∉ C → 1 ∈ C → 2 ∈ C → 3 ∉ C → C ≠ ({1, 2} : Set ℕ) →\n    let G : ℕ → ℕ :=\n      WellFounded.fix (C := fun _ : ℕ => ℕ) Nat.lt_wfRel.wf fun n earlier =>\n        sInf {value : ℕ | ¬ ∃ d ∈ C, ∃ parts : Fin (d + 1) → ℕ,\n          (∀ i, 0 < parts i) ∧ (List.ofFn parts).sum = n ∧\n          value = (List.ofFn fun i =>\n            if h : parts i < n then earlier (parts i) h else 0).foldr Nat.xor 0}\n    ∃ P s N : ℕ, 0 < P ∧ 0 < s ∧ 0 < N ∧\n      ∀ n : ℕ, N ≤ n → G (n + P) = G n + s\n",
+    "state": "preparing",
+    "target_digest": "f85acf6ed5e086e7f99e3f67c9f603c1ce1110a87c23cf5e3300327a366a5de5"
+  },
+  "target_id": "proposition"
+}
