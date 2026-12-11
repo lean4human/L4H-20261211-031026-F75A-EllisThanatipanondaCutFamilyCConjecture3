@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The set containing just one and two belongs to Family D and is explicitly excluded from the antecedent.",
+      "clause": "family-c-domain",
+      "conclusion": "For each set satisfying these premises the proposition asks for arithmetic periodicity of that game’s nim-sequence.",
+      "definitions": "Family C contains the first two positive cut counts, excludes three, and contains at least one further positive cut count.",
+      "dependencies": "Lean uses natural numbers, set membership, and set inequality for the classification in Section 7.",
+      "hypotheses": "Excluding zero from a natural-number cut set gives exactly the positive cut counts used in the paper.",
+      "nonvacuity": "The three-element set containing one, two, and four satisfies all Family C hypotheses.",
+      "quantifiers": "The conjecture ranges over every set of natural cut counts satisfying the displayed conditions, including infinite cut sets.",
+      "scope_and_credit": "Paul Ellis and Thotsaporn Aek Thanatipanonda identify these exact Family C hypotheses on page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pile of size one has no legal split because each admissible cut creates at least two nonempty components.",
+      "clause": "legal-split",
+      "conclusion": "The existential conditions enumerate exactly the legal successor positions of the original one-pile position.",
+      "definitions": "An index type with one more element than the cut count lists exactly the ordered components used in Definition 1.",
+      "dependencies": "The finite index set and finite list sum express Definition 1 using the standard library.",
+      "hypotheses": "Each component is positive and their sum equals the original pile size, so every token is preserved.",
+      "nonvacuity": "A pile of size two can split into two piles of size one, since every admissible cut set contains one.",
+      "quantifiers": "For a fixed starting pile and cut set, each candidate option uses one allowed cut count and one tuple of pile sizes.",
+      "scope_and_credit": "The split rule is stated in Section 1 of the source paper, which credits Dailly, Duchêne, Larsson, and Paris for the earlier study of CUT.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each legal component is strictly smaller than the whole pile, so the recursive call always uses the true branch.",
+      "clause": "option-nim-value",
+      "conclusion": "The candidate option value is exactly the XOR of the values of the smaller piles under the same cut set.",
+      "definitions": "The right fold of natural-number bitwise XOR with initial value zero computes the nim-sum in Definition 2.",
+      "dependencies": "Well-founded recursion on natural less-than provides the recursive values, and the list fold combines them.",
+      "hypotheses": "Positivity of the cut count and of all components means a legal partition has at least two positive components.",
+      "nonvacuity": "The legal split of size two into two unit piles has option value zero because two equal nim-values XOR to zero.",
+      "quantifiers": "For each component of each legal split, the same single-pile function evaluates its nim-value.",
+      "scope_and_credit": "Definition 2 on page two gives this nim-sum rule for the normal-play game considered by Ellis and Thanatipanonda.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the option set is empty and the least missing natural number is zero. The target also defines an unused size-zero value.",
+      "clause": "single-pile-mex",
+      "conclusion": "The legal option-value set is finite and its complement is nonempty, so its natural infimum is the required mex.",
+      "definitions": "The infimum of the complement of the set of legal option values is their least missing natural number.",
+      "dependencies": "The interpretation uses the well-founded order on naturals and the least element of a nonempty set of naturals.",
+      "hypotheses": "Only counts below the pile size and component sizes bounded by the pile size can contribute, even for an infinite cut set.",
+      "nonvacuity": "The recurrence starts at unit piles and has legal options at size two for every Family C cut set.",
+      "quantifiers": "For every positive starting pile size and each fixed cut set, the recursion defines one natural nim-value.",
+      "scope_and_credit": "The single-pile recursion follows the normal-play Sprague–Grundy description in Section 1 on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The start is positive, so the manuscript’s integer indices at or above it agree with the formal natural indices and include the start itself.",
+      "clause": "ultimate-arithmetic-periodicity",
+      "conclusion": "The equality adds the period to the input and the increment to the output in the direction in Section 2.",
+      "definitions": "Arithmetic periodicity adds a fixed positive increment to the nim-value when the index advances by the positive period.",
+      "dependencies": "The conclusion uses natural addition and order and the locally defined single-pile nim-value function.",
+      "hypotheses": "The claim uses the same Family C cut set and the same recursive nim-sequence throughout the entire tail.",
+      "nonvacuity": "The admissible set containing one, two, and four shows that the family is inhabited, and every positive start has an infinite tail.",
+      "quantifiers": "After the cut set is fixed, the three positive witnesses can depend on it, and the recurrence then holds for every index at or above the chosen start.",
+      "scope_and_credit": "Section 7 Conjecture 3 is the Ellis and Thanatipanonda conjecture about ultimate arithmetic periodicity for all Family C games.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63abeddc7681c88691f6b2517bdcd3db50d72df509bb5d8f0892c66c2c15c850",
+  "repository": "lean4human/L4H-20261211-031026-F75A-EllisThanatipanondaCutFamilyCConjecture3",
+  "reviewer_operation": "site-review-FsytyQiz9buNvD7cWgdJ5VG3isMXIe9_Ltl8WD6Lhn4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 3 in Section 7 supplies the universal Family C claim, and the preceding family description supplies all of its set conditions. Section 1 fixes the legal normal-play moves, single-pile nim-value, option nim-sum, and least missing value. Section 2 gives the positive additive increment and periodic recurrence, and the word ultimately in Conjecture 3 limits that recurrence to a tail. The frozen manuscript and Lean target preserve the full correspondence, with separate witnesses for each cut set.",
+  "source_digest": "4c667802d309735a9dac5aad609b705ef9ce461d086c7870600738a004e5c0ea",
+  "target_id": "proposition"
+}
