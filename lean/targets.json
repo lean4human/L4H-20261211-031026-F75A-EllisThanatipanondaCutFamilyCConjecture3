@@ -24,6 +24,30 @@
           "value": "这项猜想问每个 C 类切集的尼姆序列是否最终按固定正增量重复。周期、增量与起点分别对每个切集量化。"
         }
       },
+      "review": {
+        "boundary_cases": "The cut set consisting of one and two alone is Family D. A unit pile has no legal split. Each legal split of a larger pile has strictly smaller positive components.",
+        "correspondence": {
+          "conclusion": "Each fixed cut set admits a positive period, additive increment, and starting index, with the recurrence holding at every subsequent index including the starting index.",
+          "correspondence": "The Lean target encodes the same positive-part partition and option recursion, then asserts the same eventual arithmetic recurrence under the same Family C membership conditions.",
+          "definitions": "Section 1 specifies normal play, legal positive partitions, the bitwise XOR of component values, and the least missing option value.",
+          "hypotheses": "The arbitrary positive cut set contains one and two, excludes three, and has at least one further cut count.",
+          "reviewer": "site-review-FsytyQiz9buNvD7cWgdJ5VG3isMXIe9_Ltl8WD6Lhn4",
+          "scope": "The proposition covers finite and infinite Family C cut sets and the positive direction of the numbered conjecture.",
+          "source_statement": "Section 7 on page nineteen of the first arXiv version poses Conjecture 3 for all games in Family C."
+        },
+        "dependencies": "The Lean file imports Mathlib and uses natural-number recursion, finite tuples, bitwise exclusive or, and the least element of the complement of the option-value set.",
+        "domains": "Cut counts and component sizes are positive integers, while nim-values are nonnegative integers. The recurrence quantifies positive indices at or above the chosen positive start.",
+        "evidence": {
+          "audit_sha256": "e7b75fb1a9bcd8da3b77e71622e48036ea5cbeafd06e320df93c55dc992152d3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "63abeddc7681c88691f6b2517bdcd3db50d72df509bb5d8f0892c66c2c15c850"
+        },
+        "nonvacuity": "The set of one, two, and four is admissible. For each starting index, that index and all larger natural numbers belong to the claimed tail.",
+        "preparer": "site-publication-0c85cf46d4096e30f6c82f628361d834fb1329bc",
+        "reviewer": "site-review-FsytyQiz9buNvD7cWgdJ5VG3isMXIe9_Ltl8WD6Lhn4",
+        "source_sha256": "4c667802d309735a9dac5aad609b705ef9ce461d086c7870600738a004e5c0ea",
+        "target_digest": "f85acf6ed5e086e7f99e3f67c9f603c1ce1110a87c23cf5e3300327a366a5de5"
+      },
       "source": {
         "authors": [
           "Paul Ellis",
@@ -35,7 +59,7 @@
         "revision": "0c85cf46d4096e30f6c82f628361d834fb1329bc",
         "sha256": "4c667802d309735a9dac5aad609b705ef9ce461d086c7870600738a004e5c0ea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f85acf6ed5e086e7f99e3f67c9f603c1ce1110a87c23cf5e3300327a366a5de5"
     }
   }
